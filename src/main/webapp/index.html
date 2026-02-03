@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume Storage</title>
+</head>
+<body>
+
+<h1>Resume Storage</h1>
+
+<button onclick="loadResumes()">Загрузить резюме</button>
+
+<ul id="resumeList"></ul>
+
+<hr>
+
+<h2>Создать резюме</h2>
+
+<input id="fullName" placeholder="Full name"><br>
+<input id="email" placeholder="Email"><br>
+<input id="experience" type="number" placeholder="Experience years"><br>
+
+<select id="status">
+    <option value="ACTIVE">ACTIVE</option>
+    <option value="BLOCKED">BLOCKED</option>
+</select><br><br>
+
+<button onclick="createResume()">Создать</button>
+
+<p id="message"></p>
+
+<script>
+    const baseUrl = "/resume-storage/resumes";
+
+    function loadResumes() {
+        fetch(baseUrl)
+            .then(response => response.json())
+            .then(data => {
+                const list = document.getElementById("resumeList");
+                list.innerHTML = "";
+
+                data.forEach(r => {
+                    const li = document.createElement("li");
+                    li.innerText =
+                        r.fullName + " | " +
+                        r.email + " | " +
+                        r.experienceYears + " | " +
+                        r.status;
+                    list.appendChild(li);
+                });
+            });
+    }
+
+    function createResume() {
+        const resume = {
+            fullName: document.getElementById("fullName").value,
+            email: document.getElementById("email").value,
+            experienceYears: parseInt(document.getElementById("experience").value),
+            status: document.getElementById("status").value
+        };
+
+        fetch(baseUrl, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(resume)
+        })
+            .then(response => {
+                if (response.status === 201) {
+                    document.getElementById("message").innerText = "Резюме создано";
+                    loadResumes();
+                } else if (response.status === 409) {
+                    document.getElementById("message").innerText = "Email уже существует";
+                } else {
+                    document.getElementById("message").innerText = "Ошибка сервера";
+                }
+            });
+    }
+</script>
+
+</body>
+</html>
