@@ -91,8 +91,8 @@ public class ResumeService {
     }
 
     private void checkDuplicateEmail(String email) {
-        boolean emailExists = getAll().stream()
-                .anyMatch(r -> r.getEmail().equalsIgnoreCase(email));
+        // Обращаемся напрямую к базе данных, это сработает мгновенно
+        boolean emailExists = repository.existsByEmail(email);
 
         if (emailExists) {
             throw new DuplicateEmailException(email);

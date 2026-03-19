@@ -86,6 +86,29 @@ public class JdbcResumeRepository implements ResumeRepository {
     }
 
     @Override
+    public boolean existsByEmail(String email) {
+        // База данных просто посчитает количество строк с таким email
+        String sql = "SELECT count(*) FROM resume WHERE LOWER(email) = LOWER(?)";
+
+        try (Connection c = connectionManager.getConnection();
+             PreparedStatement ps = c.prepareStatement(sql)) {
+
+            ps.setString(1, email);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    int count = rs.getInt(1); // Достаем результат подсчета
+                    return count > 0;         // Если больше 0, значит такой email уже есть
+                }
+            }
+        } catch (SQLException e) {
+            throw new RepositoryException("Error checking email existence", e);
+        }
+
+        return false;
+    }
+
+    @Override
     public void update(Resume resume) {
         String sql = """
                     UPDATE resume

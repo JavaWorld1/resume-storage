@@ -13,14 +13,15 @@ public interface ResumeRepository {
 
     // READ
     Optional<Resume> findById(UUID id);
-
     List<Resume> findAll();
+
+    // ДОБАВЛЯЕМ НОВЫЙ МЕТОД:
+    boolean existsByEmail(String email);
 
     // UPDATE
     void update(Resume resume);
 
     // DELETE
     void deleteById(UUID id);
-
     void clear();
 }

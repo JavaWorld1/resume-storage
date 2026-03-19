@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/450f4e32-2ea6-4cb5-96c4-cd886ceb2e39/console.sql" value="450f4e32-2ea6-4cb5-96c4-cd886ceb2e39" />
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/450f4e32-2ea6-4cb5-96c4-cd886ceb2e39/console_1.sql" value="450f4e32-2ea6-4cb5-96c4-cd886ceb2e39" />
-    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/450f4e32-2ea6-4cb5-96c4-cd886ceb2e39/console_2.sql" value="450f4e32-2ea6-4cb5-96c4-cd886ceb2e39" />
     <file url="file://$PROJECT_DIR$/src/main/java/repository/JdbcResumeRepository.java" value="450f4e32-2ea6-4cb5-96c4-cd886ceb2e39" />
   </component>
 </project>
